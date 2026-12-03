@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Beauty Conference Calendar</title>
+<title>Conference Schedule</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -26,7 +26,7 @@ h1{font-size:clamp(24px,2.6vw,30px)}
 h2{font-size:18px}
 button{font:inherit;color:inherit}
 button:focus-visible,.cell:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.top{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:end;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:28px}
+.top{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:28px}
 .meta{color:var(--mut);font-size:12.5px;margin-top:6px}
 .key{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}
 .key span{display:inline-flex;align-items:center;gap:6px}
@@ -173,7 +173,7 @@ td a{color:var(--acc);overflow-wrap:anywhere}
 <body>
 <header class="band" style="padding-bottom:0"><div class="wrap">
   <div class="top">
-    <div><h1>Beauty Conference Calendar</h1><div class="meta" id="meta">불러오는 중…</div></div>
+    <div><h1>Conference Schedule</h1></div>
     <div class="hr"><div class="key"><span><i class="sw"></i>확정</span><span><i class="sw e"></i>&lt;예정&gt; 과거 일정으로 추정</span><span><i class="sw g"></i>지난 일정</span></div><button type="button" class="qb" id="qb" aria-label="사용 안내 보기" title="사용 안내">?</button></div>
   </div>
 </div></header>
@@ -333,7 +333,7 @@ function drawPanel(){
  ${evs.length?evs.map(ev=>evCard(ev)).join(''):'<p class="empty">이 날은 일정이 없어요. 오른쪽 위 버튼으로 추가할 수 있어요.</p>'}
  <h3 class="sub">다가오는 일정</h3>${upList(shown(),5)}`;
 }
-function drawMeta(){const L=live(),n=L.filter(ev=>ev.est).length;$('meta').textContent=`학술대회 ${L.length}건 (확인 ${L.length-n}건 · <예정> ${n}건) · 기준일 ${TY}년 ${TM}월 ${TD}일 · 데이터: ${src}`}
+function drawMeta(){}
 function table(){$('tb').innerHTML=SK.map(k=>{const s=S[k];return `<tr><td data-l="개최기관"><strong>${esc(s.n)}</strong></td><td data-l="대상">${esc(s.who)}</td><td data-l="개최 주기">${esc(s.cyc)}</td><td data-l="신청 방법">${esc(s.reg)}</td><td data-l="홈페이지">${s.w?hp(s):'—'}</td></tr>`}).join('')}
 function all(){drawCats();drawCal();drawPanel();drawMeta()}
 function goEv(ev){const p=P(ev.d);cy=p.y;cm=p.m;sel=ev.d;mode='day';all();if(window.innerWidth<1180)pnl.scrollIntoView({behavior:'smooth',block:'start'})}

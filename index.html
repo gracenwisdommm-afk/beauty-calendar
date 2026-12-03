@@ -65,11 +65,12 @@ button:focus-visible,.cell:focus-visible{outline:3px solid var(--acc);outline-of
 .nav{display:flex;gap:6px}
 .nb{border:1px solid var(--line);background:none;border-radius:999px;min-width:40px;min-height:36px;font-size:13px;padding:0 14px;cursor:pointer;font-weight:600}
 .mon{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font-size:12px;color:var(--mut)}
-.wk,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.wrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-height:96px;position:relative}
 .wk div{font-size:12px;font-weight:600;color:var(--mut);padding:6px 6px;text-align:left}
 .wk div:first-child{color:var(--sun)}.wk div:last-child{color:var(--sat)}
 .days{border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.cell{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:96px;padding:5px;cursor:pointer;background:var(--bg);display:flex;flex-direction:column;gap:3px;position:relative}
+.cell{grid-row:1/-1;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 5px;cursor:pointer;background:var(--bg);position:relative}
 .cell:hover{background:var(--card)}
 .cell.out{background:var(--card)}
 .cell.out .dn{opacity:.45}
@@ -79,10 +80,13 @@ button:focus-visible,.cell:focus-visible{outline:3px solid var(--acc);outline-of
 .cell.today .dn{background:var(--acc);color:#fff}
 .cats li.sel .nm{color:var(--acc)}
 .cell.past:not(.today) .dn{color:var(--mut)}
-.pl{display:block;font-size:11px;line-height:1.3;border:0;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 28%,var(--bg));color:var(--ink);border-radius:4px;padding:2px 5px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
-.pl.est{border:1px dashed var(--c);border-left:3px dashed var(--c);background:var(--bg)}
-.pl.past{opacity:.5;filter:grayscale(1)}
-.more{font-size:11px;color:var(--mut);padding-left:4px}
+.bar{position:relative;z-index:1;pointer-events:none;align-self:center;margin:0 4px;height:19px;font-size:11px;line-height:19px;padding:0 6px 0 5px;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 28%,var(--bg));color:var(--ink);border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar.cl{margin-left:0;border-left:0;border-top-left-radius:0;border-bottom-left-radius:0;padding-left:6px}
+.bar.cr{margin-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.bar.est{background:var(--bg);border:1px dashed var(--c);border-left:3px dashed var(--c);line-height:17px}
+.bar.est.cl{border-left:1px dashed var(--c)}
+.bar.past{opacity:.5;filter:grayscale(1)}
+.more{position:relative;z-index:1;pointer-events:none;align-self:center;font-size:11px;color:var(--mut);padding-left:8px}
 .mc{border:1.5px dashed var(--c);border-radius:999px;padding:2px 10px;background:none;cursor:pointer;font-size:12px;color:var(--ink);min-height:32px}
 .mc.past{opacity:.5;filter:grayscale(1)}
 .mc.ok{border-style:solid}
@@ -174,7 +178,7 @@ td a{color:var(--acc);overflow-wrap:anywhere}
 .close{border:1px solid var(--line);background:none;border-radius:999px;min-height:44px;padding:0 20px;font-weight:600;cursor:pointer}
 @media(max-width:1180px){.lay{grid-template-columns:240px minmax(0,1fr);row-gap:24px}.idx{grid-row:1/span 2}.pnl{grid-column:2;position:static;padding:14px}.pnl .evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:6px}.pnl .evs .ev{margin:0}.pnl .upl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));column-gap:20px}.ph h2{font-size:17px}}
 @media(max-width:820px){.lay{grid-template-columns:minmax(0,1fr)}.idx{grid-row:auto}.pnl{grid-column:auto}.idxd>summary{display:flex;justify-content:space-between;cursor:pointer;font-weight:600;padding:10px 12px;border:1px solid var(--line);border-radius:10px;min-height:44px;align-items:center}.idxd[open]>summary{margin-bottom:8px}.idx h2{display:none}.notes{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.cell{min-height:64px;padding:3px}.pl{font-size:0;height:8px;padding:0;border-radius:4px;display:block}.more{font-size:11px;padding:0}.dn{font-size:13px;width:22px;height:22px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:6em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px}}
+@media(max-width:600px){.wrow{min-height:64px}.cell{padding:3px}.bar{font-size:0;height:6px;margin:0 2px;padding:0;border-left-width:0;background:color-mix(in srgb,var(--c) 70%,var(--bg))}.bar.cl{margin-left:0}.bar.cr{margin-right:0}.bar.est{border-left-width:1px}.more{font-size:10px;padding-left:3px}.dn{font-size:13px;width:22px;height:22px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:6em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px}}
 @media(prefers-reduced-motion:no-preference){.sheet.on .pane{animation:up .18s ease-out}@keyframes up{from{transform:translateY(16px);opacity:0}}}
 </style>
 </head>
@@ -300,16 +304,27 @@ function drawCal(){
  const mo=monthOnly(cy,cm);
  $('mon').innerHTML=mo.length?'날짜 미정 · 이달 중 '+mo.map(ev=>`<button type="button" class="mc${gone(ev)?' past':''}${ev.est?'':' ok'}" data-k="${cy}-${p2(cm)}" style="--c:${S[ev.s].c}">${esc(S[ev.s].sh)} ${esc(ev.t)}${ev.est?' &lt;예정&gt;':''}</button>`).join(''):'';
  const first=new Date(cy,cm-1,1),start=new Date(cy,cm-1,1-first.getDay());
- const weeks=Math.ceil((first.getDay()+new Date(cy,cm,0).getDate())/7);
+ const weeks=Math.ceil((first.getDay()+new Date(cy,cm,0).getDate())/7),MAXL=3,sm=window.innerWidth<=600,LH=sm?9:21,TOP=sm?26:30;
+ const kOf=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+ const L=shown().filter(ev=>ev.d.length===10);
  let h='';
- for(let i=0;i<weeks*7;i++){
-  const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),k=`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
-  const evs=dayEvents(k),dw=d.getDay(),cls=['cell'];
-  if(d.getMonth()+1!==cm)cls.push('out');if(dw===0)cls.push('sun');if(dw===6)cls.push('sat');if(k===TODAY)cls.push('today');if(k<TODAY)cls.push('past');if(mode==='day'&&k===sel)cls.push('sel');
-  const lbl=`${d.getMonth()+1}월 ${d.getDate()}일 ${W[dw]}요일${evs.length?', 일정 '+evs.length+'건':''}`;
-  h+=`<div class="${cls.join(' ')}" role="gridcell" tabindex="0" data-k="${k}" aria-label="${lbl}"><span class="dn">${d.getDate()}</span>`+
-   evs.slice(0,3).map(ev=>`<span class="pl${ev.est?' est':''}${gone(ev)?' past':''}" style="--c:${S[ev.s].c}" title="${esc(S[ev.s].n+' '+ev.t)}">${esc(S[ev.s].sh)} ${esc(ev.t.replace(/학술대회$/,''))}</span>`).join('')+
-   (evs.length>3?`<span class="more">+${evs.length-3}</span>`:'')+'</div>';
+ for(let w=0;w<weeks;w++){
+  const ds=Array.from({length:7},(_,i)=>new Date(start.getFullYear(),start.getMonth(),start.getDate()+w*7+i)),ks=ds.map(kOf);
+  const wev=L.filter(ev=>ev.d<=ks[6]&&(ev.e||ev.d)>=ks[0]).map(ev=>{const e=ev.e||ev.d;let a=ks.findIndex(k=>k>=ev.d),b=6;while(ks[b]>e)b--;return{ev,a,b,cl:ev.d<ks[0],cr:e>ks[6]}})
+   .sort((x,y)=>x.a-y.a||(y.b-y.a)-(x.b-x.a)||sortKey(x.ev).localeCompare(sortKey(y.ev)));
+  const lanes=[];for(const x of wev){let l=0;while(lanes[l]&&lanes[l].some(o=>!(x.b<o.a||x.a>o.b)))l++;(lanes[l]=lanes[l]||[]).push(x);x.l=l}
+  const hid=Array(7).fill(0);for(const x of wev)if(x.l>=MAXL)for(let i=x.a;i<=x.b;i++)hid[i]++;
+  const nl=Math.min(lanes.length,MAXL),more=hid.some(n=>n);
+  let cells='',bars='';
+  ds.forEach((d,i)=>{
+   const k=ks[i],dw=d.getDay(),cls=['cell'],cnt=wev.filter(x=>x.a<=i&&x.b>=i).length;
+   if(d.getMonth()+1!==cm)cls.push('out');if(dw===0)cls.push('sun');if(dw===6)cls.push('sat');if(k===TODAY)cls.push('today');if(k<TODAY)cls.push('past');if(mode==='day'&&k===sel)cls.push('sel');
+   cells+=`<div class="${cls.join(' ')}" style="grid-column:${i+1}" role="gridcell" tabindex="0" data-k="${k}" aria-label="${d.getMonth()+1}월 ${d.getDate()}일 ${W[dw]}요일${cnt?', 일정 '+cnt+'건':''}"><span class="dn">${d.getDate()}</span></div>`;
+   if(hid[i])bars+=`<span class="more" style="grid-column:${i+1};grid-row:${nl+2}">+${hid[i]}</span>`;
+  });
+  for(const x of wev){if(x.l>=MAXL)continue;const ev=x.ev,s=S[ev.s];
+   bars+=`<span class="bar${ev.est?' est':''}${gone(ev)?' past':''}${x.cl?' cl':''}${x.cr?' cr':''}" style="--c:${s.c};grid-column:${x.a+1}/${x.b+2};grid-row:${x.l+2}" title="${esc(s.n+' '+ev.t)}">${esc(s.sh)} ${esc(ev.t.replace(/학술대회$/,''))}</span>`}
+  const nr=nl+(more?1:0);h+=`<div class="wrow" role="row" style="grid-template-rows:${TOP}px ${nr?`repeat(${nr},${LH}px) `:''}1fr">${cells}${bars}</div>`;
  }
  $('days').innerHTML=h;
 }
@@ -458,6 +473,7 @@ $('qb').onclick=hOpen;$('hx').onclick=hShut;
 help.addEventListener('click',e=>{if(e.target===help)hShut()});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('mp').hidden){mpShut(true);return}if(sheet.classList.contains('on'))shut();else if(help.classList.contains('on'))hShut()});
 if(window.innerWidth<=820)$('idxd').open=false;
+let rsz=null,wasSm=window.innerWidth<=600;window.addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>{const n=window.innerWidth<=600;if(n!==wasSm){wasSm=n;drawCal()}},150)});
 
 info();
 load().then(()=>{

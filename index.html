@@ -359,7 +359,7 @@ function drawPanel(){
 function drawMeta(){}
 function table(){$('tb').innerHTML=SK.map(k=>{const s=S[k];return `<tr><td data-l="개최기관"><strong>${esc(s.n)}</strong></td><td data-l="대상">${esc(s.who)}</td><td data-l="개최 주기">${esc(s.cyc)}</td><td data-l="신청 방법">${esc(s.reg)}</td><td data-l="홈페이지">${s.w?hp(s):'—'}</td></tr>`}).join('')}
 function all(){drawCats();drawCal();drawPanel();drawMeta()}
-function goEv(ev){const p=P(ev.d);cy=p.y;cm=p.m;sel=ev.d;mode='day';all();if(window.innerWidth<1180)pnl.scrollIntoView({behavior:'smooth',block:'start'})}
+function goEv(ev){const p=P(ev.d);cy=p.y;cm=p.m;sel=ev.d;mode='day';all();}
 
 /* ---------- add / edit / delete ---------- */
 async function send(d){
@@ -436,7 +436,7 @@ function delAsk(ev){
 $('cats').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const k=SK[+b.dataset.i];
  if(b.classList.contains('tg')){on.has(k)?on.delete(k):on.add(k);save();drawCats();drawCal();if(mode==='day')drawPanel();$(b.id).focus()}
- else{mode='soc';socSel=k;drawCats();drawCal();drawPanel();if(window.innerWidth<1180)pnl.scrollIntoView({behavior:'smooth',block:'start'})}
+ else{mode='soc';socSel=k;drawCats();drawCal();drawPanel();}
 });
 $('all').onclick=()=>{on=on.size===SK.length?new Set():new Set(SK);save();all()};
 let py=cy;

@@ -115,6 +115,13 @@ button:focus-visible,.cell:focus-visible{outline:3px solid var(--acc);outline-of
 .orgn{color:var(--mut);font-size:13px;margin:0 0 14px}
 .on{border:0;background:none;padding:0;text-align:left;font-weight:600;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .on:hover{color:var(--acc)}
+.tx{border:0;background:none;color:light-dark(#a3a9b1,#6b7178);font-size:12px;cursor:pointer;padding:4px 2px;min-height:28px;white-space:nowrap}
+.tx:hover{color:var(--acc)}
+td.ed{text-align:right;width:1%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.f textarea{font:15px/1.5 "IBM Plex Sans KR",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;resize:vertical;min-height:64px}
+.f textarea:focus{outline:2px solid var(--acc);border-color:var(--acc)}
+.f .cl{display:flex;gap:8px;align-items:center}.f .cl input[type=color]{width:48px;padding:2px;min-height:40px}
 /* right panel */
 .pnl{position:sticky;top:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:18px 18px 14px}
 .ph{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-bottom:12px}
@@ -216,14 +223,14 @@ td a{color:var(--acc);overflow-wrap:anywhere}
 <section id="v-org" class="band" style="padding-top:0" hidden><div class="wrap">
   <h2 style="margin-bottom:4px">개최 기관</h2><p class="orgn" id="orgn"></p>
   <div class="scroll"><table class="stack">
-    <thead><tr><th>개최기관</th><th>대상</th><th>개최 주기</th><th>신청 방법</th><th>홈페이지</th></tr></thead>
+    <thead><tr><th>개최기관</th><th>대상</th><th>개최 주기</th><th>신청 방법</th><th>홈페이지</th><th><span class="sr">수정</span></th></tr></thead>
     <tbody id="tb"></tbody>
   </table></div>
 </div></section>
 
 
 
-<div class="sheet hlp" id="help" role="dialog" aria-modal="true" aria-labelledby="ht"><div class="pane" id="hpane"><button type="button" class="x" id="hx" aria-label="닫기">×</button><h2 id="ht">캘린더 사용 안내</h2><div id="hbody"><section><h3>달력 보기</h3><ul><li><strong>‹ ›</strong> 버튼으로 월 이동, <strong>오늘</strong> 버튼으로 이번 달 복귀</li><li>달력 위 <strong>연도·월 ▾</strong> 클릭 시 원하는 연도·월로 바로 이동</li><li>날짜 칸 클릭 시 우측에 해당일 개최 학회 정보 표시</li><li>장소, 신청 마감일, 참가비, 홈페이지 등 정보 기재</li><li>날짜 미정 일정은 달력 위 <strong>날짜 미정 · 이달 중</strong> 줄에 별도 표시</li></ul></section><section><h3>표시 안내</h3><ul><li><strong>색 칸</strong>: 일정이 공지된 확정 일정</li><li><strong>점선 칸 · 예정</strong>: 최근 2~3년 개최 패턴 기반 추정 일정 (신청 전 공식 공지 확인 필요)</li><li><strong>회색 칸</strong>: 종료된 일정</li><li><strong>마감 D-n</strong>: 신청 마감까지 남은 일수</li></ul></section><section><h3>학회·기관 보기</h3><ul><li>일정 영역 상단 <strong>학회 선택</strong>에서 학회 선택 시 해당 학회 일정만 표시</li><li><strong>전체 보기</strong> 클릭 시 모든 학회 일정 다시 표시</li><li>상단 <strong>기관</strong> 메뉴에서 전체 개최 기관의 대상, 개최 주기, 신청 방법, 홈페이지 확인</li><li>기관 메뉴에서 기관명 클릭 시 캘린더로 이동해 해당 기관 일정만 표시</li></ul></section><section><h3>일정 추가·수정·삭제</h3><ul><li>날짜 칸 선택 후 우측 상단 <strong>+ 일정 추가</strong> 클릭</li><li>일정 카드 우측 상단 <strong>수정</strong>·<strong>삭제</strong> 버튼으로 변경</li><li>저장 시 <strong>비밀번호</strong> 필요 (관리자 문의)</li><li>날짜 미정 시 <strong>달만 알아요</strong> 체크, 추정 일정은 <strong>추정</strong> 체크 후 근거 입력 → 예정 표시</li><li>변경 내용은 본인 화면에 즉시 반영, 다른 사용자 화면에는 약 5분 후 반영</li></ul></section><section><h3>모바일</h3><ul><li>달력 칸의 색 막대 = 해당일 일정, 칸 클릭 시 달력 아래에 상세 정보 표시</li></ul></section></div></div></div>
+<div class="sheet hlp" id="help" role="dialog" aria-modal="true" aria-labelledby="ht"><div class="pane" id="hpane"><button type="button" class="x" id="hx" aria-label="닫기">×</button><h2 id="ht">캘린더 사용 안내</h2><div id="hbody"><section><h3>달력 보기</h3><ul><li><strong>‹ ›</strong> 버튼으로 월 이동, <strong>오늘</strong> 버튼으로 이번 달 복귀</li><li>달력 위 <strong>연도·월 ▾</strong> 클릭 시 원하는 연도·월로 바로 이동</li><li>날짜 칸 클릭 시 우측에 해당일 개최 학회 정보 표시</li><li>장소, 신청 마감일, 참가비, 홈페이지 등 정보 기재</li><li>날짜 미정 일정은 달력 위 <strong>날짜 미정 · 이달 중</strong> 줄에 별도 표시</li></ul></section><section><h3>표시 안내</h3><ul><li><strong>색 칸</strong>: 일정이 공지된 확정 일정</li><li><strong>점선 칸 · 예정</strong>: 최근 2~3년 개최 패턴 기반 추정 일정 (신청 전 공식 공지 확인 필요)</li><li><strong>회색 칸</strong>: 종료된 일정</li><li><strong>마감 D-n</strong>: 신청 마감까지 남은 일수</li></ul></section><section><h3>학회·기관 보기</h3><ul><li>일정 영역 상단 <strong>학회 선택</strong>에서 학회 선택 시 해당 학회 정보 표시 및 다음 일정 날짜로 이동 (다른 학회 일정도 그대로 표시)</li><li><strong>선택 해제</strong> 클릭 시 날짜별 보기로 복귀</li><li>상단 <strong>기관</strong> 메뉴에서 전체 개최 기관의 대상, 개최 주기, 신청 방법, 홈페이지 확인</li><li>기관 메뉴에서 기관명 클릭 시 캘린더로 이동해 해당 기관의 다음 일정 표시</li><li>기관 메뉴 각 줄 오른쪽 <strong>수정</strong> 클릭 시 기관 정보 변경 (줄바꿈 가능, 시트에 자동 반영)</li></ul></section><section><h3>일정 추가·수정·삭제</h3><ul><li>날짜 칸 선택 후 우측 상단 <strong>+ 일정 추가</strong> 클릭</li><li>일정 카드 우측 상단 <strong>수정</strong>·<strong>삭제</strong> 버튼으로 변경</li><li>저장 시 <strong>비밀번호</strong> 필요 (관리자 문의)</li><li>날짜 미정 시 <strong>달만 알아요</strong> 체크, 추정 일정은 <strong>추정</strong> 체크 후 근거 입력 → 예정 표시</li><li>변경 내용은 본인 화면에 즉시 반영, 다른 사용자 화면에는 약 5분 후 반영</li></ul></section><section><h3>모바일</h3><ul><li>달력 칸의 색 막대 = 해당일 일정, 칸 클릭 시 달력 아래에 상세 정보 표시</li></ul></section></div></div></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="pt"><div class="pane" id="pane"></div></div>
 
 <script>
@@ -289,6 +296,7 @@ const tagOf=ev=>gone(ev)?`<span class="tag gone">지난 일정</span>${ev.est?' 
 const lk=x=>esc(x).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u.length>42?u.slice(0,40)+'…':u}</a>`).replace(/\n/g,'<br>');
 const dday=k=>{const a=P(k),b=new Date(a.y,a.m-1,a.d),t=new Date(TY,TM-1,TD);return Math.round((b-t)/864e5)};
 const dlTxt=ev=>{if(!ev.dl)return'';const p=P(ev.dl),n=dday(ev.dl);return `${p.m}.${p.d} (${wd(p)})${n>0?' · D-'+n:n===0?' · 오늘 마감':' · 마감됨'}`};
+const nl=x=>esc(x).replace(/\n/g,'<br>');
 const live=()=>E.filter(ev=>!ev.del);
 const shown=()=>live().filter(ev=>on.has(ev.s));
 const hp=s=>s.w?`<a href="https://${esc(s.w)}" target="_blank" rel="noopener">${esc(s.w)}</a>`:'찾지 못함';
@@ -299,7 +307,10 @@ const pnl=$('pnl'),sheet=$('sheet'),pane=$('pane');
 let flt='';
 
 function drawCats(){}
-function setFlt(k){flt=k&&S[k]?k:'';on=flt?new Set([flt]):new Set(SK);if(flt){mode='soc';socSel=flt}else mode='day';drawCal();drawPanel()}
+function setFlt(k){flt=k&&S[k]?k:'';on=new Set(SK);
+ if(flt){mode='soc';socSel=flt;const mine=live().filter(ev=>ev.s===flt).sort((a,b)=>sortKey(a).localeCompare(sortKey(b)));const nx=mine.find(ev=>!gone(ev))||mine[mine.length-1];if(nx){const p=P(nx.d);cy=p.y;cm=p.m;sel=nx.d}}
+ else mode='day';
+ drawCal();drawPanel()}
 function dayEvents(k){return shown().filter(ev=>ev.d.length===10&&ev.d<=k&&(ev.e||ev.d)>=k).sort((a,b)=>sortKey(a).localeCompare(sortKey(b)))}
 function monthOnly(y,m){const pre=`${y}-${p2(m)}`;return shown().filter(ev=>ev.d===pre)}
 function drawCal(){
@@ -321,7 +332,7 @@ function drawCal(){
   let cells='',bars='';
   ds.forEach((d,i)=>{
    const k=ks[i],dw=d.getDay(),cls=['cell'],cnt=wev.filter(x=>x.a<=i&&x.b>=i).length;
-   if(d.getMonth()+1!==cm)cls.push('out');if(dw===0)cls.push('sun');if(dw===6)cls.push('sat');if(k===TODAY)cls.push('today');if(k<TODAY)cls.push('past');if(mode==='day'&&k===sel)cls.push('sel');
+   if(d.getMonth()+1!==cm)cls.push('out');if(dw===0)cls.push('sun');if(dw===6)cls.push('sat');if(k===TODAY)cls.push('today');if(k<TODAY)cls.push('past');if(k===sel)cls.push('sel');
    cells+=`<div class="${cls.join(' ')}" style="grid-column:${i+1}" role="gridcell" tabindex="0" data-k="${k}" aria-label="${d.getMonth()+1}월 ${d.getDate()}일 ${W[dw]}요일${cnt?', 일정 '+cnt+'건':''}"><span class="dn">${d.getDate()}</span></div>`;
    if(hid[i])bars+=`<span class="more" style="grid-column:${i+1};grid-row:${nl+2}">+${hid[i]}</span>`;
   });
@@ -334,19 +345,19 @@ function drawCal(){
 function evCard(ev,withDate){
  const s=S[ev.s];
  return `<article class="ev${ev.est?' estc':''}${gone(ev)?' past':''}" style="--c:${s.c}"><div class="evh"><div class="so"><i class="dot"></i>${esc(s.n)} ${tagOf(ev)}</div><div class="act"><button type="button" class="sm" data-ed="${ev.id}">수정</button><button type="button" class="sm" data-dl="${ev.id}">삭제</button></div></div>
- <div class="ti">${esc(ev.t)}</div><dl><dt>일정</dt><dd>${esc(fmt(ev))}</dd><dt>장소</dt><dd>${esc(ev.v||'장소 미정')}</dd>${ev.est?`<dt>추정 근거</dt><dd>${esc(ev.b)}</dd>`:''}${ev.dl?`<dt>신청 마감</dt><dd>${esc(dlTxt(ev))}</dd>`:''}${ev.nt?`<dt>비고</dt><dd>${lk(ev.nt)}</dd>`:''}${ev.nt&&ev.nt===s.reg?'':`<dt>신청</dt><dd>${esc(s.reg)}</dd>`}<dt>홈페이지</dt><dd>${hp(s)}</dd></dl></article>`;
+ <div class="ti">${esc(ev.t)}</div><dl><dt>일정</dt><dd>${esc(fmt(ev))}</dd><dt>장소</dt><dd>${esc(ev.v||'장소 미정')}</dd>${ev.est?`<dt>추정 근거</dt><dd>${esc(ev.b)}</dd>`:''}${ev.dl?`<dt>신청 마감</dt><dd>${esc(dlTxt(ev))}</dd>`:''}${ev.nt?`<dt>비고</dt><dd>${lk(ev.nt)}</dd>`:''}${ev.nt&&ev.nt===s.reg?'':`<dt>신청</dt><dd>${nl(s.reg)}</dd>`}<dt>홈페이지</dt><dd>${hp(s)}</dd></dl></article>`;
 }
 function upList(list,n){
  const u=list.filter(ev=>!gone(ev)).sort((a,b)=>sortKey(a).localeCompare(sortKey(b))).slice(0,n);
  return u.length?`<ul class="upl">${u.map(ev=>{const p=P(ev.d);return `<li style="--c:${S[ev.s].c}"><button type="button" data-go="${ev.id}"><span class="d">${p.d?p.m+'.'+p.d:p.m+'월'}<small>${p.y}${p.d?' ('+wd(p)+')':' 중'}</small></span><span><span class="n"><i class="dot"></i>${esc(S[ev.s].n)} ${ev.est?ET:''}${ev.dl&&dday(ev.dl)>=0?`<span class="tag dl">마감 ${dday(ev.dl)?'D-'+dday(ev.dl):'오늘'}</span>`:''}</span><span class="t">${esc(ev.t)}</span></span></button></li>`}).join('')}</ul>`:'<p class="empty">다가오는 일정이 없어요.</p>';
 }
 function drawPanel(){
- const F=`<div class="flt"><label for="fsel">학회 선택</label><select id="fsel"><option value="">전체 학회</option>${SK.map(k=>`<option value="${esc(k)}"${flt===k?' selected':''}>${esc(k)}</option>`).join('')}</select>${flt?'<button type="button" class="clr" id="fclr">전체 보기</button>':''}</div>`;
+ const F=`<div class="flt"><label for="fsel">학회 선택</label><select id="fsel"><option value="">전체 학회</option>${SK.map(k=>`<option value="${esc(k)}"${flt===k?' selected':''}>${esc(k)}</option>`).join('')}</select>${flt?'<button type="button" class="clr" id="fclr">선택 해제</button>':''}</div>`;
  if(mode==='soc'&&S[socSel]){
   const s=S[socSel],mine=live().filter(ev=>ev.s===socSel),past=mine.filter(gone).sort((a,b)=>sortKey(b).localeCompare(sortKey(a)));
   pnl.style.setProperty('--c',s.c);
   pnl.innerHTML=F+`<div class="ph"><div><button type="button" class="back" id="bk">‹ 날짜 보기로</button><h2 style="display:flex;gap:8px;align-items:center"><i class="dot" style="width:14px;height:14px"></i>${esc(s.n)}</h2></div><button type="button" class="addb" id="padd">+ 추가</button></div>
-  <dl class="info"><dt>홈페이지</dt><dd>${hp(s)}</dd><dt>대상</dt><dd>${esc(s.who)}</dd><dt>개최 주기</dt><dd>${esc(s.cyc)}</dd><dt>신청 방법</dt><dd>${esc(s.reg)}</dd></dl>
+  <dl class="info"><dt>홈페이지</dt><dd>${hp(s)}</dd><dt>대상</dt><dd>${nl(s.who)}</dd><dt>개최 주기</dt><dd>${nl(s.cyc)}</dd><dt>신청 방법</dt><dd>${nl(s.reg)}</dd></dl>
   <h3 class="sub">다가오는 학회 일정</h3>${upList(mine,10)}
   <h3 class="sub">지난 일정</h3>${past.length?`<ul class="upl">${past.slice(0,6).map(ev=>{const p=P(ev.d);return `<li><button type="button" data-go="${ev.id}"><span class="d" style="color:var(--mut)">${p.d?p.m+'.'+p.d:p.m+'월'}<small>${p.y}</small></span><span><span class="t">${esc(ev.t)}</span><span class="t">${esc(ev.v||'장소 미정')}</span></span></button></li>`}).join('')}</ul>`:'<p class="empty">기록이 없어요.</p>'}`;
   return;
@@ -361,7 +372,7 @@ function drawPanel(){
  <h3 class="sub">다가오는 일정</h3>${upList(shown(),5)}`;
 }
 function drawMeta(){}
-function table(){$('orgn').textContent=`총 ${SK.length}곳 · 기관명을 누르면 그 기관 일정만 캘린더에서 볼 수 있어요.`;$('tb').innerHTML=SK.map(k=>{const s=S[k];return `<tr><td data-l="개최기관"><button type="button" class="on" data-org="${esc(k)}" style="--c:${s.c}"><i class="dot"></i>${esc(s.n)}</button></td><td data-l="대상">${esc(s.who)}</td><td data-l="개최 주기">${esc(s.cyc)}</td><td data-l="신청 방법">${esc(s.reg)}</td><td data-l="홈페이지">${s.w?hp(s):'—'}</td></tr>`}).join('')}
+function table(){$('orgn').textContent=`총 ${SK.length}곳 · 기관명을 누르면 캘린더에서 그 기관의 다음 일정으로 이동해요.`;$('tb').innerHTML=SK.map(k=>{const s=S[k];return `<tr><td data-l="개최기관"><button type="button" class="on" data-org="${esc(k)}" style="--c:${s.c}"><i class="dot"></i>${esc(s.n)}</button></td><td data-l="대상">${nl(s.who)}</td><td data-l="개최 주기">${nl(s.cyc)}</td><td data-l="신청 방법">${nl(s.reg)}</td><td data-l="홈페이지">${s.w?hp(s):'—'}</td><td class="ed"><button type="button" class="tx" data-soced="${esc(k)}">수정</button></td></tr>`}).join('')}
 function all(){drawCats();drawCal();drawPanel();drawMeta()}
 function goEv(ev){const p=P(ev.d);cy=p.y;cm=p.m;sel=ev.d;mode='day';all();}
 
@@ -417,6 +428,38 @@ function form(ev,preset){
   note(ev?'수정했어요':'저장했어요','구글 시트 \'일정\' 탭에 반영됐어요. 내 화면에는 바로 보이고, 다른 사람 화면에는 5분쯤 뒤에 보여요.');
  };
 }
+function socForm(k){
+ const s=S[k];openSheet(s.c);
+ if(!ADD_URL)return note('아직 저장 기능이 연결되지 않았어요','Apps Script 웹 앱 주소를 페이지에 넣으면 여기서 기관 정보를 고칠 수 있어요.');
+ pane.innerHTML=`<h2 id="pt">기관 정보 수정</h2><form class="f" id="sf">
+ <label>기관명<input id="s-n" required value="${esc(s.n)}"></label>
+ <div class="row"><label>짧은 이름 (달력 표시용)<input id="s-sh" value="${esc(s.sh)}"></label><label>색상<span class="cl"><input type="color" id="s-c" value="${esc(s.c)}"><input id="s-ct" value="${esc(s.c)}" aria-label="색상 코드"></span></label></div>
+ <label>홈페이지<input id="s-w" placeholder="예: abc.or.kr" value="${esc(s.w)}"></label>
+ <label>대상<textarea id="s-who" rows="2">${esc(s.who==='—'?'':s.who)}</textarea></label>
+ <label>개최 주기<textarea id="s-cyc" rows="2">${esc(s.cyc==='—'?'':s.cyc)}</textarea></label>
+ <label>신청 방법<textarea id="s-reg" rows="3">${esc(s.reg==='—'?'':s.reg)}</textarea></label>
+ <label>비밀번호<input type="password" id="s-p" required value="${esc(pwGet())}"></label>
+ <p class="msg" id="s-m" role="status"></p>
+ <div class="btns"><button type="submit" class="addb" id="s-go">수정 저장</button><button type="button" class="close" id="close">닫기</button></div></form>`;
+ $('s-c').oninput=()=>{$('s-ct').value=$('s-c').value};
+ $('s-ct').oninput=()=>{if(/^#[0-9a-f]{6}$/i.test($('s-ct').value))$('s-c').value=$('s-ct').value};
+ $('s-n').focus();
+ $('sf').onsubmit=async e=>{
+  e.preventDefault();const m=$('s-m');
+  const d={pw:$('s-p').value,action:'soc_update',orig:k,n:$('s-n').value.trim(),sh:$('s-sh').value.trim(),c:$('s-ct').value.trim(),w:$('s-w').value.trim().replace(/^https?:\/\//,'').replace(/\/$/,''),who:$('s-who').value.trim(),cyc:$('s-cyc').value.trim(),reg:$('s-reg').value.trim()};
+  if(!d.n){m.textContent='기관명을 적어 주세요.';return}
+  if(d.n!==k&&S[d.n]){m.textContent='같은 이름의 기관이 이미 있어요.';return}
+  if(d.c&&!/^#[0-9a-f]{6}$/i.test(d.c)){m.textContent='색상은 #a1b2c3 형식으로 적어 주세요.';return}
+  $('s-go').disabled=true;m.textContent='저장하는 중…';
+  const res=await send(d);$('s-go').disabled=false;
+  if(!res.ok){m.textContent=res.msg||'저장하지 못했어요.';return}
+  pwSet(d.pw);
+  const ns={n:d.n,sh:d.sh||d.n.replace(/학회$/,''),c:d.c||s.c,w:d.w,who:d.who||'—',cyc:d.cyc||'—',reg:d.reg||'—'};
+  delete S[k];S[d.n]=ns;if(d.n!==k){for(const ev of E)if(ev.s===k){ev.s=d.n;ev.o[0]=d.n}if(socSel===k)socSel=d.n;if(flt===k)flt=d.n}
+  sortK();on=new Set(SK);table();all();
+  note('수정했어요',`구글 시트 '학회' 탭에 반영됐어요.${d.n!==k?" 기관명이 바뀌어 '일정' 탭의 학회명도 함께 바꿨어요.":''} 다른 사람 화면에는 5분쯤 뒤에 보여요.`);
+ };
+}
 function delAsk(ev){
  openSheet(S[ev.s].c);
  if(!ADD_URL)return note('아직 저장 기능이 연결되지 않았어요','Apps Script 웹 앱 주소를 페이지에 넣으면 여기서 바로 삭제할 수 있어요. 그 전에는 구글 시트에서 그 줄을 지워 주세요.');
@@ -441,7 +484,7 @@ pnl.addEventListener('change',e=>{if(e.target.id==='fsel')setFlt(e.target.value)
 function view(v){const org=v==='org';$('v-cal').hidden=org;$('v-org').hidden=!org;$('key').style.visibility=org?'hidden':'';$('t-cal').setAttribute('aria-selected',String(!org));$('t-org').setAttribute('aria-selected',String(org));const h=org?'#orgs':'#calendar';if(location.hash!==h)history.replaceState(null,'',h)}
 $('t-cal').onclick=()=>view('cal');$('t-org').onclick=()=>view('org');
 window.addEventListener('hashchange',()=>view(location.hash==='#orgs'?'org':'cal'));
-$('tb').addEventListener('click',e=>{const b=e.target.closest('[data-org]');if(!b)return;view('cal');setFlt(b.dataset.org)});
+$('tb').addEventListener('click',e=>{const ed=e.target.closest('[data-soced]');if(ed)return socForm(ed.dataset.soced);const b=e.target.closest('[data-org]');if(!b)return;view('cal');setFlt(b.dataset.org)});
 let py=cy;
 function drawMp(){$('mpy').textContent=py+'년';const L=shown();$('mpg').innerHTML=Array.from({length:12},(_,i)=>{const m=i+1,pre=`${py}-${p2(m)}`,has=L.some(ev=>ev.d.startsWith(pre)||(ev.e&&ev.d<pre+'-32'&&ev.e>=pre));return `<button type="button" data-m="${m}" class="${py===cy&&m===cm?'cur':''}${py===TY&&m===TM?' now':''}">${m}월${has?'<i></i>':''}</button>`}).join('')}
 const mpOpen=()=>{py=cy;drawMp();$('mp').hidden=false;$('mtb').setAttribute('aria-expanded','true');const b=$('mpg').querySelector('.cur');if(b)b.focus()};
@@ -463,7 +506,7 @@ $('mon').addEventListener('click',e=>{const b=e.target.closest('.mc');if(b)pick(
 pnl.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.id==='padd')return form(null,mode==='soc'?{s:socSel}:{d:sel});
- if(b.id==='bk'){mode='day';all();return}
+ if(b.id==='bk'){flt='';mode='day';all();return}
  if(b.id==='fclr'){setFlt('');return}
  if(b.dataset.ed)return form(E[+b.dataset.ed]);
  if(b.dataset.dl)return delAsk(E[+b.dataset.dl]);
